@@ -12,8 +12,21 @@ const queryClient = useQueryClient()
 
 const { mutate: addTodoMutate, isPending: isAddTodoPending } = useMutation({
   mutationFn: addTodo,
-  onSuccess: () => {
-    form.value = { content: '', dueDate: '' }
+  onMutate: async (variables) => {
+    await queryClient.cancelQueries({ queryKey: ['todos', 'active'] })
+    queryClient.setQueryData<TodosData>(['todos', 'active'], (currData) => {
+      if (currData) {
+        const currTodos = currData.todos
+        const newTodo = { ...variables, completed: false, id: 0 }
+        const newTodos = sortTodos([...currTodos, newTodo])
+        return { ...currData, todos: newTodos }
+      }
+    })
+  },
+  onSettled: (_, error) => {
+    if (!error) {
+      form.value = { content: '', dueDate: '' }
+    }
     queryClient.invalidateQueries({ queryKey: ['todos'] })
   },
 })
