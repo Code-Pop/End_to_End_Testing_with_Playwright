@@ -17,6 +17,13 @@ const { mutate: addTodoMutate, isPending: isAddTodoPending } = useMutation({
     queryClient.invalidateQueries({ queryKey: ['todos'] })
   },
 })
+
+const { mutate: completeTodoMutate } = useMutation({
+  mutationFn: completeTodo,
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['todos'] })
+  },
+})
 </script>
 
 <template>
@@ -30,5 +37,6 @@ const { mutate: addTodoMutate, isPending: isAddTodoPending } = useMutation({
   <TodoList
     v-else-if="data"
     :todos="data.todos"
+    @complete="completeTodoMutate"
   />
 </template>
