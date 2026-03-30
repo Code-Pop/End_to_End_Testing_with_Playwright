@@ -2,18 +2,27 @@
 const form = defineModel<TodoForm>({ required: true })
 const { disabled = false } = defineProps<{ disabled?: boolean }>()
 const emit = defineEmits<{ submit: [form: TodoForm] }>()
+const formErrors = ref<string[]>([])
 
 const submit = () => {
-  emit('submit', { ...form.value })
+  const { error, data } = TodoFormSchema.safeParse(form.value)
+
+  if (error === undefined) {
+    formErrors.value = []
+    emit('submit', data)
+  } else {
+    formErrors.value = error.issues.map(issue => issue.message)
+  }
 }
 </script>
 
 <template>
   <form @submit.prevent="submit">
-    <input type="text" v-model="form.content" placeholder="New todo" required :disabled />
-    <input type="date" v-model="form.dueDate" required :disabled />
+    <input type="text" v-model="form.content" placeholder="New todo" :disabled />
+    <input type="date" v-model="form.dueDate" :disabled />
     <button type="submit" :disabled>Add</button>
   </form>
+  <p v-for="err in formErrors">{{ err }}</p>
 </template>
 
 <style scoped>
