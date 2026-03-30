@@ -1,8 +1,7 @@
 export const getActiveTodos = async (): Promise<TodosData> => {
-  const data = await $fetch<TodosDataResponse>('/api/todos-active')
-  if (typeof data !== 'object') {
-    throw new Error('invalid response')
-  }
+  const data = TodosDataResponseSchema.parse(
+    await $fetch('/api/todos-active')
+  )
   if (data.error !== null) {
     throw new Error(data.error)
   }
@@ -10,10 +9,9 @@ export const getActiveTodos = async (): Promise<TodosData> => {
 }
 
 export const getCompletedTodos = async (): Promise<TodosData> => {
-  const data =  await $fetch<TodosDataResponse>('/api/todos-completed')
-  if (typeof data !== 'object') {
-    throw new Error('invalid response')
-  }
+  const data =  TodosDataResponseSchema.parse(
+    await $fetch('/api/todos-completed')
+  )
   if (data.error !== null) {
     throw new Error(data.error)
   }
@@ -21,10 +19,9 @@ export const getCompletedTodos = async (): Promise<TodosData> => {
 }
 
 export const completeTodo = async (id: number): Promise<MutationSuccess> => {
-  const data = await $fetch<MutationResponse>('/api/complete', { method: 'PATCH', body: { id } })
-  if (typeof data !== 'object') {
-    throw new Error('invalid response')
-  }
+  const data = MutationResponseSchema.parse(
+    await $fetch('/api/complete', { method: 'PATCH', body: { id } })
+  )
   if (data.error !== null) {
     throw new Error(data.error)
   }
@@ -32,10 +29,9 @@ export const completeTodo = async (id: number): Promise<MutationSuccess> => {
 }
 
 export const restoreTodo = async (id: number): Promise<MutationSuccess> => {
-  const data = await $fetch<MutationResponse>('/api/restore', { method: 'PATCH', body: { id } })
-  if (typeof data !== 'object') {
-    throw new Error('invalid response')
-  }
+  const data = MutationResponseSchema.parse(
+    await $fetch('/api/restore', { method: 'PATCH', body: { id } })
+  )
   if (data.error !== null) {
     throw new Error(data.error)
   }
@@ -43,16 +39,15 @@ export const restoreTodo = async (id: number): Promise<MutationSuccess> => {
 }
 
 export const addTodo = async (form: TodoForm): Promise<MutationSuccess> => {
-  const data = await $fetch<MutationResponse>('/api/todo', {
-    method: 'POST',
-    body: {
-      content: form.content,
-      dueDate: form.dueDate,
-    },
-  })
-  if (typeof data !== 'object') {
-    throw new Error('invalid response')
-  }
+  const data = MutationResponseSchema.parse(
+    await $fetch('/api/todo', {
+      method: 'POST',
+      body: {
+        content: form.content,
+        dueDate: form.dueDate,
+      },
+    })
+  )
   if (data.error !== null) {
     throw new Error(data.error)
   }
