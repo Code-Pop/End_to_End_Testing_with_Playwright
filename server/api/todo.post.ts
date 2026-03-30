@@ -1,9 +1,14 @@
 export default defineEventHandler(async (event): Promise<MutationResponse> => {
-  const formData = await readBody<TodoForm>(event)
-  try {
-    db.addTodo(formData)
-    return { error: null }
-  } catch {
-    return { error: 'failed' }
+  const { error, data: formData } = TodoFormSchema.safeParse(await readBody(event))
+  
+  if (error === undefined) {
+    try {
+      db.addTodo(formData)
+      return { error: null }
+    } catch {
+      return { error: 'failed' }
+    }
+  } else {
+    return { error: 'invalid input' }
   }
 })

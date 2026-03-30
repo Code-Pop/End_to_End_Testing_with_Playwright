@@ -1,9 +1,18 @@
+import { z } from 'zod'
+
+const BodySchema = z.object({ id: z.number() })
+
 export default defineEventHandler(async (event): Promise<MutationResponse> => {
-  const { id } = await readBody<{ id: number }>(event)
-  try {
-    db.restoreTodo(id)
-    return { error: null }
-  } catch {
-    return { error: 'failed' }
+  const { error, data } = BodySchema.safeParse(await readBody(event))
+  
+  if (error === undefined) {
+    try {
+      db.restoreTodo(data.id)
+      return { error: null }
+    } catch {
+      return { error: 'failed' }
+    }
+  } else {
+    return { error: 'invalid input' }
   }
 })
