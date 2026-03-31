@@ -24,6 +24,7 @@ const toggle = (todo: Todo) => {
       class="todo"
       :class="[todo.completed ? 'checked' : 'unchecked']"
       @click="toggle(todo)"
+      data-testid="todo"
     >
       <input
         class="checked"

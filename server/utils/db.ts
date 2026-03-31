@@ -46,7 +46,7 @@ const parseTodo = (todo: TodoRow): Todo => {
   return { ...todo, completed: todo.completed === 1  }
 }
 
-const name = 'todos.db'
+const name = process.env.TEST_WORKER_INDEX ? 'todos-test.db' : 'todos.db'
 
 createDb(name)
 
