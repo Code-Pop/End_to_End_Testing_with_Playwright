@@ -19,10 +19,10 @@ const submit = () => {
 <template>
   <form @submit.prevent="submit">
     <input type="text" v-model="form.content" placeholder="New todo" :disabled />
-    <input type="date" v-model="form.dueDate" :disabled />
+    <input type="date" v-model="form.dueDate" data-testid="due-date-input" :disabled />
     <button type="submit" :disabled>Add</button>
   </form>
-  <p v-for="err in formErrors">{{ err }}</p>
+  <p v-for="err in formErrors" data-testid="form-error">{{ err }}</p>
 </template>
 
 <style scoped>

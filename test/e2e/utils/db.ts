@@ -3,7 +3,7 @@ import { unlinkSync } from 'fs'
 import { createDb, useDb, deleteAllTodos } from '../../../server/utils/db'
 
 const getDbName = () => {
-  return `todos-test.db`
+  return `todos-test-${process.env.TEST_WORKER_INDEX}.db`
 }
 
 export const createTestDb = () => {
