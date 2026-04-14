@@ -7,7 +7,9 @@ const getDbName = () => {
 }
 
 export const createTestDb = () => {
-  createDb(getDbName())
+  const dbName = getDbName()
+  activeDb[dbName] = true
+  createDb(dbName)
 }
 
 export const seedTestTodos = (todos: Todo[]) => {
@@ -19,6 +21,15 @@ export const resetTestDb = () => {
   deleteAllTodos(getDbName())
 }
 
+const activeDb: { [id: string]: boolean } = {}
+
 export const removeTestDb = () => {
-  unlinkSync(getDbName())
+  const dbName = getDbName()
+  resetTestDb()
+  activeDb[dbName] = false
+  setTimeout(() => {
+    if (!activeDb[dbName]) {
+      unlinkSync(dbName)
+    }
+  }, 500)
 }
